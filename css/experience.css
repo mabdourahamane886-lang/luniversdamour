@@ -1,0 +1,121 @@
+.banner {
+  margin: 30px 0 40px;
+  border-radius: 28px;
+  padding: 48px 4%;
+  background: linear-gradient(90deg,var(--wash) 41%,transparent 74%),
+    url("../assets/photos/promenade.webp") right 9% / 60% auto no-repeat var(--wash);
+}
+.banner h1 { font-size: clamp(46px,5vw,76px); }
+.stats, .actions, .choices, .challenge { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.stats { gap: 10px 24px; font-size: 14px; }
+.stats b { color: var(--highlight); font-size: 18px; margin-right: 3px; }
+.workspace { display: grid; grid-template-columns: 230px 1fr; gap: 5%; margin-bottom: 80px; }
+.panels, .tabs, .box, .fields > label { min-width: 0; }
+.tabs { position: sticky; top: calc(var(--header-height) + 15px); align-self: start; }
+.tabs a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 18px;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 550;
+  color: var(--soft-ink);
+  white-space: nowrap;
+}
+.tabs a[aria-current], .tabs a:hover { background: var(--wash); color: var(--highlight); }
+.tabs a[aria-current] { font-weight: 700; }
+.panels section { scroll-margin-top: 32px; }
+.panels h2 { font-size: clamp(36px,3.4vw,46px); }
+.panels p { color: var(--muted); }
+.panels h2 + p { margin: 8px 0 24px; }
+.box { padding: clamp(22px,2.3vw,34px); background: var(--surface); border-radius: 22px; border: 1px solid var(--line); }
+.box p { margin: 10px 0 20px; }
+.box p:last-child { margin-bottom: 0; }
+.grid, .fields, .compatibility { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+form > label, fieldset { display: block; margin-bottom: 22px; }
+.fields { margin-bottom: 22px; }
+label, legend { display: block; font-size: 14px; font-weight: 600; }
+input:not([type="checkbox"]), textarea, select {
+  display: block;
+  margin-top: 7px;
+  width: 100%;
+  min-width: 0;
+  min-height: 49px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-size: 16px;
+  font-weight: 400;
+}
+textarea { resize: vertical; min-height: 105px; }
+input::placeholder, textarea::placeholder { color: var(--muted); }
+fieldset { min-width: 0; border: none; padding: 0; margin-inline: 0; }
+legend { margin-bottom: 10px; }
+.choices label { display: flex; gap: 8px; align-items: center; font-weight: 500; cursor: pointer; padding: 6px 10px; }
+.choices input { accent-color: var(--accent); width: 18px; height: 18px; margin: 0; }
+.grid article, .entry { overflow-wrap: anywhere; }
+[role="status"], #coupleSaved, .box .game-result, #saveError { color: var(--highlight); font-size: 15px; }
+#coupleSaved, #timeline, .compatibility { margin-block: 20px; }
+#coupleCode { display: block; padding: 14px; margin-block: 22px; background: var(--wash); text-align: center; letter-spacing: .16em; font-weight: 700; border-radius: 12px; }
+#coupleForm label { margin-top: 20px; }
+#couple summary { font-weight: 600; }
+#couple summary::after { content: "+"; float: right; }
+#couple details[open] summary::after { content: "−"; }
+#couple p a { text-decoration: underline; }
+#score { display: block; margin: 20px 0 8px; font: italic 500 82px/1 var(--display); color: var(--highlight); }
+.compatibility { align-items: center; }
+.bar { height: 9px; margin: 6px 0 14px; border-radius: 10px; background: var(--wash); }
+.bar span { display: block; height: 100%; background: var(--highlight); border-radius: inherit; transition: width .4s; }
+.grid article { display: flex; flex-direction: column; align-items: start; }
+.grid .text-link, .grid .gameBtn { margin-top: auto; }
+.game-result:empty { display: none; }
+.challenge { justify-content: space-between; padding-block: 23px; flex-wrap: nowrap; }
+.challenge p { margin: 4px 0 0; font-size: 15px; }
+.challenge + .challenge, .entry + .entry { border-top: 1px solid var(--line); }
+.challenge:first-child { padding-top: 0; }
+.challenge:last-child { padding-bottom: 0; }
+.challengeBtn { flex: none; min-width: 162px; }
+.challengeBtn:disabled { color: var(--highlight); background: var(--wash); border-color: transparent; opacity: 1; }
+.entry { padding-block: 22px; }
+.entry p { white-space: pre-wrap; }
+.entry time { display: block; font-size: 14px; color: var(--highlight); margin-bottom: 7px; }
+.entry h3 { margin-bottom: 8px; }
+#premium .box { background: var(--wash); border: 0; }
+
+@media (max-width:1000px) {
+  .workspace { gap: 3%; grid-template-columns: 190px 1fr; }
+  .tabs a { font-size: 14px; padding-inline: 13px; gap: 10px; }
+  .stats { gap: 12px; }
+  .banner { background-size: cover, 60% auto; }
+}
+@media (max-width:810px) {
+  main.wrap { width: 90%; }
+  .banner { margin: 18px 0 10px; padding: 28px 22px; }
+  .workspace { display: block; margin-bottom: 50px; }
+  .tabs {
+    display: flex;
+    position: sticky;
+    top: var(--header-height);
+    background: var(--paper);
+    padding: 10px 5vw;
+    margin: 0 -5vw 25px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+    z-index: 2;
+  }
+  .tabs a { padding: 10px 14px; gap: 8px; }
+  .panels section { scroll-margin-top: 85px; }
+}
+@media (max-width:610px) {
+  .banner { background-size: cover, max(74%, 265px) auto; background-position: center, right 22%; background-image: linear-gradient(90deg,var(--wash) 37%,transparent 88%),url("../assets/photos/promenade.webp"); border-radius: 20px; }
+  .banner h1 { font-size: clamp(30px,9vw,38px); }
+  .stats { display: grid; gap: 1px; font-size: 13px; }
+  .stats b { font-size: 14px; }
+  .fields, .grid, .compatibility { grid-template-columns: 1fr; }
+  .challenge { flex-wrap: wrap; }
+  .choices { gap: 6px; }
+  .choices label { padding-inline: 4px; }
+}

@@ -39,11 +39,26 @@ Après toute modification des variables, lancez un **redéploiement** Vercel.
 ## Installation locale
 
 ```bash
-npm install
-npm run dev
+npm start
 ```
 
-Le site est ensuite disponible sur `http://localhost:3000`.
+Utilisez Node.js 22 ou plus récent. Le site est disponible sur `http://localhost:3000`. Le serveur local réutilise les routes du Worker. Sans clés externes, le chat fonctionne avec Amour Core. La génération d’images nécessite `OPENAI_API_KEY` côté serveur.
+
+## Vérifications
+
+`npm run build` vérifie la syntaxe JavaScript, les liens internes et les fichiers référencés par les pages principales.
+
+Pour tester les parcours dans Chromium, démarrez le serveur avec `AMOUR_AI_MODE=local npm start` sans identifiants de production. Dans un deuxième terminal, lancez les commandes suivantes.
+
+```bash
+npm install --no-save playwright
+npx playwright install chromium
+node tests/ui.cjs
+```
+
+Pour utiliser un Chromium déjà installé, définissez `CHROMIUM_PATH` avec le chemin de son exécutable. La suite utilise un profil temporaire et des données fictives. Elle vérifie le chat local, les favoris, le journal et les parcours mobiles. Elle simule la dictée, la synthèse vocale et les réponses de génération d’images.
+
+Les données locales restent liées au navigateur et au domaine. Une prévisualisation ouverte sur un autre domaine possède son propre stockage. Les codes couple sont enregistrés sur l’appareil et la synchronisation entre comptes reste à venir.
 
 ## API
 
@@ -78,7 +93,13 @@ Le projet Supabase actif est `okdohokhlkxrmxpevees`. Il contient maintenant la t
 ## Structure
 
 ```text
-index.html                    # Site et interface Amour AI
+index.html                    # Accueil et citations
+experience.html               # Profil, jeux, défis, messages et journal
+amour-ai.html                 # Chat en plein écran ou intégré
+amour-ai-dashboard.html       # Chat avec historique latéral
+app/                          # Application web installable
+assets/                       # Photos, icônes et polices avec licences
+css/                          # Styles partagés et styles par page
 api/chat.js                  # Endpoint conversationnel
 api/_lib/http.js             # Validation HTTP, CORS et quotas
 src/ai/                      # Fournisseurs, prompts et modération

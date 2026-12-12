@@ -1,1 +1,12 @@
-{"name":"L'univers d'amour","short_name":"L'univers d'amour","start_url":"/app/","scope":"/app/","display":"standalone","background_color":"#f7f8f8","theme_color":"#063b3b","description":"L'univers d'amour — application de conversation, conseils et émotions.","lang":"fr","icons":[]}
+{
+  "name": "L'univers d'amour",
+  "short_name": "L'univers d'amour",
+  "start_url": "/app/",
+  "scope": "/app/",
+  "display": "standalone",
+  "background_color": "#fffcf9",
+  "theme_color": "#bd2f57",
+  "description": "L'univers d'amour — application de conversation, conseils et émotions.",
+  "lang": "fr",
+  "icons": [{ "src": "/assets/heart.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

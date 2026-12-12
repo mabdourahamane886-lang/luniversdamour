@@ -4,3 +4,4 @@ supabase
 README.md
 .env
 .env.local
+tests/

@@ -2,9 +2,9 @@ import http from "node:http";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import worker from "./cloudflare-worker.js";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const root = fileURLToPath(new URL(".", import.meta.url));
 const port = Number(process.env.PORT) || 3000;
 
 const mimeTypes = {
@@ -17,36 +17,43 @@ const mimeTypes = {
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
   ".webp": "image/webp",
-  ".ico": "image/x-icon"
+  ".woff2": "font/woff2",
+  ".webmanifest": "application/manifest+json",
+  ".ico": "image/x-icon",
 };
 
-function safePath(requestUrl) {
-  const pathname = decodeURIComponent(new URL(requestUrl, `http://localhost:${port}`).pathname);
-  const relative = pathname === "/" ? "index.html" : pathname.replace(/^\/+/, "");
-  const resolved = path.resolve(__dirname, relative);
-  return resolved.startsWith(__dirname) ? resolved : null;
+// Le serveur local utilise les mêmes pages et routes API que le Worker.
+async function serveAsset(request) {
+  const pathname = new URL(request.url).pathname;
+  if (!/^\/(?:[\w-]+\.(?:html|ico)|experience\.js|(?:assets|app|css|js)\/[\w./-]+)$/.test(pathname)) {
+    return new Response("Not Found", { status: 404 });
+  }
+  const type = mimeTypes[path.extname(pathname)];
+  if (!type) return new Response("Not Found", { status: 404 });
+  try {
+    const body = await readFile(path.join(root, pathname));
+    return new Response(body, { headers: { "Content-Type": type, "Cache-Control": "no-cache" } });
+  } catch (error) {
+    if (error.code === "ENOENT") return new Response("Not Found", { status: 404 });
+    throw error;
+  }
 }
 
 const server = http.createServer(async (req, res) => {
   try {
-    const filePath = safePath(req.url || "/");
-    if (!filePath) {
-      res.writeHead(400, { "Content-Type": "text/plain; charset=utf-8" });
-      res.end("Bad Request");
-      return;
+    const options = { method: req.method, headers: req.headers };
+    if (req.method !== "GET" && req.method !== "HEAD") {
+      options.body = req;
+      options.duplex = "half";
     }
-
-    const body = await readFile(filePath);
-    const ext = path.extname(filePath).toLowerCase();
-    res.writeHead(200, {
-      "Content-Type": mimeTypes[ext] || "application/octet-stream",
-      "Cache-Control": "no-cache"
-    });
-    res.end(body);
+    const request = new Request(`http://localhost:${port}${req.url}`, options);
+    const response = await worker.fetch(request, { ASSETS: { fetch: serveAsset } });
+    res.writeHead(response.status, Object.fromEntries(response.headers));
+    res.end(Buffer.from(await response.arrayBuffer()));
   } catch (error) {
-    const status = error?.code === "ENOENT" ? 404 : 500;
-    res.writeHead(status, { "Content-Type": "text/plain; charset=utf-8" });
-    res.end(status === 404 ? "Not Found" : "Internal Server Error");
+    console.error(error.message);
+    res.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" });
+    res.end("Internal Server Error");
   }
 });
 

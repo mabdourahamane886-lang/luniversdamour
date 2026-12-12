@@ -4,7 +4,7 @@ import { promisify } from "node:util";
 import path from "node:path";
 
 const execFileAsync = promisify(execFile);
-const roots = ["api", "src", "js"];
+const roots = ["api", "src", "js", "app"];
 const extensions = new Set([".js", ".mjs"]);
 
 async function walk(dir) {
@@ -18,7 +18,7 @@ async function walk(dir) {
   return files;
 }
 
-const files = [];
+const files = ["server.js", "cloudflare-worker.js"];
 for (const root of roots) {
   try {
     files.push(...(await walk(root)));
@@ -38,6 +38,23 @@ for (const file of files.sort()) {
   }
 }
 
-await fs.access("index.html");
+// Les pages sont déployées telles quelles, sans bundler pour valider les liens.
+const origin = "https://local.invalid";
+const pages = ["index.html", "experience.html", "amour-ai.html", "amour-ai-dashboard.html", "app/index.html"];
+for (const page of pages) {
+  const markup = await fs.readFile(page, "utf8");
+  for (const [, ref] of markup.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    const target = new URL(ref, origin + "/" + page);
+    if (target.origin !== origin) continue;
+    const file = target.pathname.slice(1) || "index.html";
+    await fs.access(file);
+    if (target.hash) {
+      const source = await fs.readFile(file, "utf8");
+      if (!source.includes(`id="${target.hash.slice(1)}"`)) {
+        throw new Error(`Lien absent dans ${page} : ${ref}`);
+      }
+    }
+  }
+}
 await fs.access("vercel.json");
 console.log(`Production verification passed: ${files.length} JavaScript files checked.`);
