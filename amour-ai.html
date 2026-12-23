@@ -42,6 +42,7 @@ a:hover{color:var(--red)}
 .messages{position:absolute;inset:0;overflow:auto;padding:104px 20px 190px;scroll-behavior:smooth}
 .empty{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(760px,calc(100% - 40px));text-align:center}
 .empty .welcome-mark{width:56px;height:56px;margin:0 auto 18px;display:grid;place-items:center;border-radius:50%;background:var(--pink);color:var(--red);font-size:26px}
+.empty .welcome-photo{display:block;width:120px;height:120px;margin:0 auto 18px;border-radius:50%;object-fit:cover;background:var(--pink);box-shadow:0 0 0 6px var(--pink)}
 .empty h2{margin:0;font:400 clamp(32px,4vw,46px)/1.08 var(--serif);color:var(--wine);text-wrap:balance}
 .empty p{max-width:32em;margin:14px auto 28px;color:var(--ink);font-size:17px}
 .empty .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}
@@ -129,6 +130,7 @@ a:hover{color:var(--red)}
  .messages{padding:84px 12px 170px}
  .empty{top:46%;width:calc(100% - 24px)}
  .empty .welcome-mark{width:46px;height:46px;margin-bottom:12px;font-size:22px}
+ .empty .welcome-photo{width:76px;height:76px;margin-bottom:12px;box-shadow:0 0 0 4px var(--pink)}
  .empty p{font-size:16px;margin:10px auto 18px}
  .empty .chips{grid-template-columns:1fr;gap:8px}
  .empty .chip{padding:12px}

@@ -3,7 +3,9 @@ export const MAX_MESSAGE_LENGTH = 3000;
 // Contexte conversationnel étendu pour Amour AI.
 export const MAX_HISTORY_MESSAGES = 200;
 export const MAX_OUTPUT_TOKENS_DEFAULT = 900;
-export const AI_TIMEOUT_DEFAULT = 30000;
+export const AI_TIMEOUT_DEFAULT = 18000;
+// Temps total maximum pour tous les fournisseurs (la fonction Vercel s'arrête à 30 s).
+export const AI_TOTAL_BUDGET_DEFAULT = 24000;
 
 // Capacité quotidienne élevée pour Amour AI.
 export const FREE_DAILY_MESSAGES = 2500;

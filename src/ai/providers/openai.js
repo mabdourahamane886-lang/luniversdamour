@@ -1,4 +1,4 @@
-import { AIProvider, withTimeout } from "../AIProvider.js";
+import { AIProvider, remainingMs, timedFetch } from "../AIProvider.js";
 
 export class OpenAICompatibleProvider extends AIProvider {
   constructor({ apiKey, model, timeoutMs, maxOutputTokens, baseUrl }) {
@@ -14,7 +14,9 @@ export class OpenAICompatibleProvider extends AIProvider {
     return "openai";
   }
 
-  async generateText({ systemPrompt, messages }) {
+  async generateText({ systemPrompt, messages, deadline }) {
+    const budget = remainingMs(deadline, this.timeoutMs);
+    if (budget < 1500) throw new Error("NO_TIME_LEFT");
     const payload = [
       { role: "system", content: systemPrompt },
       ...messages.map((item) => ({
@@ -23,7 +25,7 @@ export class OpenAICompatibleProvider extends AIProvider {
       }))
     ];
 
-    const request = fetch(`${this.baseUrl}/chat/completions`, {
+    const response = await timedFetch(`${this.baseUrl}/chat/completions`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -35,9 +37,7 @@ export class OpenAICompatibleProvider extends AIProvider {
         temperature: 0.7,
         max_tokens: this.maxOutputTokens
       })
-    });
-
-    const response = await withTimeout(request, this.timeoutMs);
+    }, budget);
     if (!response.ok) {
       const errorText = await response.text();
       console.error("secondary_provider_error", response.status, errorText.slice(0, 120));

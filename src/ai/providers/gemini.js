@@ -1,4 +1,4 @@
-import { AIProvider, withTimeout } from "../AIProvider.js";
+import { AIProvider, remainingMs, timedFetch } from "../AIProvider.js";
 
 export class GeminiProvider extends AIProvider {
   constructor({ apiKey, model, fallbackModel, timeoutMs, maxOutputTokens }) {
@@ -34,8 +34,10 @@ export class GeminiProvider extends AIProvider {
     return contents;
   }
 
-  async requestModel(model, systemPrompt, contents) {
-    const request = fetch(
+  async requestModel(model, systemPrompt, contents, deadline) {
+    const budget = remainingMs(deadline, this.timeoutMs);
+    if (budget < 1500) throw new Error("NO_TIME_LEFT");
+    const response = await timedFetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
       {
         method: "POST",
@@ -51,10 +53,9 @@ export class GeminiProvider extends AIProvider {
             maxOutputTokens: this.maxOutputTokens
           }
         })
-      }
+      },
+      budget
     );
-
-    const response = await withTimeout(request, this.timeoutMs);
     if (!response.ok) {
       const errorText = await response.text();
       console.error("gemini_provider_error", response.status, errorText.slice(0, 500));
@@ -77,17 +78,17 @@ export class GeminiProvider extends AIProvider {
     };
   }
 
-  async generateText({ systemPrompt, messages }) {
+  async generateText({ systemPrompt, messages, deadline }) {
     const contents = this.buildContents(messages);
     if (!contents.length) throw new Error("EMPTY_CONTENTS");
 
     try {
-      return await this.requestModel(this.model, systemPrompt, contents);
+      return await this.requestModel(this.model, systemPrompt, contents, deadline);
     } catch (primaryError) {
       if (!this.fallbackModel || this.fallbackModel === this.model) throw primaryError;
       try {
         console.warn("gemini_model_fallback", this.model, this.fallbackModel);
-        return await this.requestModel(this.fallbackModel, systemPrompt, contents);
+        return await this.requestModel(this.fallbackModel, systemPrompt, contents, deadline);
       } catch (fallbackError) {
         console.error("gemini_fallback_failed", fallbackError.message);
         throw primaryError;
