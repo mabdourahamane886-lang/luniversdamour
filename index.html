@@ -3,68 +3,243 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L’univers d’amour — Un espace pour mieux s’aimer</title>
+<title>L’univers d’amour — Dites-lui ce que vous ressentez</title>
 <meta name="description" content="L’univers d’amour : conseils relationnels, messages personnalisés, expériences pour les couples et Amour AI pour cultiver la complicité au quotidien.">
-<meta name="theme-color" content="#10213d">
+<meta name="theme-color" content="#ffd0da">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://luniversdamour.vercel.app/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="L’univers d’amour — Un espace pour mieux s’aimer">
-<meta property="og:description" content="Des mots qui rapprochent, des expériences qui unissent et une IA attentive à vos émotions.">
+<meta property="og:title" content="L’univers d’amour — Dites-lui ce que vous ressentez">
+<meta property="og:description" content="Des mots pour dire ce que l’on ressent. Des idées pour se rapprocher. Des outils pour mieux se comprendre.">
 <meta property="og:url" content="https://luniversdamour.vercel.app/">
 <meta property="og:image" content="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1200&q=85">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#10213d;--blue:#2563eb;--blue2:#60a5fa;--pale:#eff6ff;--ink:#111827;--muted:#667085;--line:#e5eaf2;--white:#fff;--shadow:0 24px 70px rgba(16,33,61,.11);--max:1180px}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:#fff;color:var(--ink);font-family:"DM Sans",sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.wrap{width:min(var(--max),92%);margin:auto}
-.header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(18px);border-bottom:1px solid rgba(229,234,242,.9)}.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:18px;position:relative}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.4px}.brand-icon{width:45px;height:45px;border-radius:15px;background:linear-gradient(145deg,#10213d,#2563eb);color:#fff;display:grid;place-items:center;box-shadow:0 9px 22px rgba(37,99,235,.22);font-size:19px;position:relative}.brand-icon:after{content:"";position:absolute;inset:4px;border:1px solid rgba(255,255,255,.35);border-radius:11px}.brand-text{font-size:15px}.brand-text small{display:block;font-size:9px;letter-spacing:1.7px;text-transform:uppercase;color:#64748b;margin-top:3px}.menu{display:flex;align-items:center;gap:25px;font-size:11px;font-weight:700;color:#475569}.menu a:hover{color:var(--blue)}.nav-actions{display:flex;align-items:center;gap:10px}.nav-link{font-size:11px;font-weight:800;color:var(--navy);padding:11px 13px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:12px;padding:14px 18px;font-size:11px;font-weight:800;border:1px solid transparent;transition:transform .2s,box-shadow .2s,background .2s}.btn:hover{transform:translateY(-2px)}.btn-primary{background:var(--blue);color:#fff;box-shadow:0 10px 22px rgba(37,99,235,.2)}.btn-primary:hover{background:#1d4ed8;box-shadow:0 14px 28px rgba(37,99,235,.25)}.btn-outline{background:#fff;border-color:#dbe5f4;color:var(--navy)}.menu-button{display:none;width:43px;height:43px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--navy)}
-.hero{padding:70px 0 78px;background:radial-gradient(circle at 80% 18%,rgba(96,165,250,.18),transparent 28%),linear-gradient(180deg,#f8fbff,#fff 90%);position:relative;overflow:hidden}.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--blue);font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:800}.eyebrow:before{content:"";width:25px;height:2px;background:var(--blue);border-radius:5px}.hero h1{font:700 clamp(44px,5.8vw,76px)/.99 "Playfair Display",serif;letter-spacing:-1.8px;color:var(--navy);margin:20px 0}.hero h1 em{font-style:normal;color:var(--blue)}.hero-copy{max-width:570px;color:#5b6678;font-size:14px;line-height:1.9}.hero-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:27px}.proof{display:flex;align-items:center;gap:14px;margin-top:29px;color:#64748b;font-size:10px}.avatars{display:flex;padding-left:3px}.avatars span{width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:linear-gradient(135deg,#dbeafe,#93c5fd);display:grid;place-items:center;color:#1e40af;font-size:11px;margin-left:-5px}.proof strong{color:var(--navy);display:block;font-size:11px;margin-bottom:3px}.hero-art{position:relative;min-height:500px}.hero-photo{position:absolute;inset:10px 25px 22px 60px;border-radius:34px;overflow:hidden;box-shadow:var(--shadow);background:#dbeafe}.hero-photo img{width:100%;height:100%;object-fit:cover;display:block}.hero-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,33,61,0) 45%,rgba(16,33,61,.44))}.floating-note{position:absolute;left:0;top:65px;padding:15px 17px;background:rgba(255,255,255,.96);border:1px solid #e5eaf2;border-radius:17px;box-shadow:var(--shadow);display:flex;gap:11px;align-items:center}.note-icon{width:38px;height:38px;border-radius:12px;background:#eff6ff;color:var(--blue);display:grid;place-items:center}.floating-note strong{display:block;font-size:11px;color:var(--navy)}.floating-note small{display:block;color:#64748b;font-size:9px;margin-top:4px}.photo-caption{position:absolute;left:90px;bottom:47px;z-index:2;color:#fff;max-width:270px}.photo-caption span{font-size:9px;letter-spacing:1.8px;text-transform:uppercase;color:#dbeafe}.photo-caption h3{font:600 27px/1.12 "Playfair Display",serif;margin:9px 0}.floating-heart{position:absolute;right:0;bottom:65px;width:68px;height:68px;border-radius:22px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:25px;box-shadow:0 18px 35px rgba(37,99,235,.28);transform:rotate(7deg)}
-.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}.strip-grid{display:grid;grid-template-columns:repeat(4,1fr)}.strip-item{padding:23px 20px;display:flex;gap:12px;align-items:center;border-right:1px solid var(--line)}.strip-item:last-child{border:0}.strip-icon{width:40px;height:40px;flex:0 0 40px;border-radius:13px;background:#eff6ff;color:var(--blue);display:grid;place-items:center}.strip-item strong{display:block;font-size:11px;color:var(--navy)}.strip-item small{display:block;color:#7b8494;font-size:9px;margin-top:4px;line-height:1.5}
-section{padding:88px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:32px}.section-head h2{font:700 clamp(33px,4.3vw,52px)/1.06 "Playfair Display",serif;letter-spacing:-.8px;color:var(--navy);margin:12px 0 0}.section-head p{max-width:430px;color:var(--muted);font-size:11px;line-height:1.85;margin:0}.services{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.service{padding:25px;border:1px solid var(--line);border-radius:22px;background:#fff;transition:transform .25s,box-shadow .25s,border-color .25s}.service:hover{transform:translateY(-5px);border-color:#bfdbfe;box-shadow:var(--shadow)}.service-icon{width:49px;height:49px;border-radius:15px;display:grid;place-items:center;background:#eff6ff;color:var(--blue);font-size:19px}.service h3{font-size:16px;color:var(--navy);margin:18px 0 9px}.service p{font-size:11px;line-height:1.8;color:var(--muted);margin:0}.service a{display:inline-flex;align-items:center;gap:8px;margin-top:19px;color:var(--blue);font-size:10px;font-weight:800}
-.ai-section{background:var(--navy);color:#fff;position:relative;overflow:hidden}.ai-section:before{content:"";position:absolute;width:480px;height:480px;border:1px solid rgba(147,197,253,.17);border-radius:50%;right:-160px;top:-190px;box-shadow:0 0 0 45px rgba(147,197,253,.03),0 0 0 90px rgba(147,197,253,.025)}.ai-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr .9fr;gap:55px;align-items:center}.ai-section .eyebrow{color:#93c5fd}.ai-section .eyebrow:before{background:#93c5fd}.ai-section h2{font:700 clamp(37px,4.5vw,57px)/1.05 "Playfair Display",serif;margin:18px 0}.ai-section p{color:#cbd5e1;font-size:12px;line-height:1.9;max-width:520px}.ai-benefits{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:24px 0}.ai-benefit{display:flex;gap:10px;color:#e2e8f0;font-size:10px;line-height:1.6}.ai-benefit i{color:#93c5fd;margin-top:2px}.chat-card{background:#fff;color:var(--ink);border-radius:24px;padding:20px;box-shadow:0 25px 80px rgba(0,0,0,.2)}.chat-top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:15px}.chat-brand{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800;color:var(--navy)}.chat-logo{width:37px;height:37px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center}.status{font-size:9px;color:#15803d}.status:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#22c55e;margin-right:5px}.chat-message{margin-top:14px;padding:13px 14px;border-radius:14px;background:#f1f5f9;color:#475569;font-size:10px;line-height:1.7}.chat-message.user{margin-left:18%;background:#2563eb;color:#fff}.chat-bottom{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;margin-top:16px;border-radius:13px;background:#eff6ff;font-size:9px;color:#475569}.chat-bottom a{font-weight:800;color:var(--blue)}
-.story-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:48px;align-items:center}.story-photo{height:500px;position:relative;border-radius:28px;overflow:hidden;box-shadow:var(--shadow)}.story-photo img{width:100%;height:100%;object-fit:cover}.story-label{position:absolute;left:18px;right:18px;bottom:18px;padding:17px;border-radius:17px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px)}.story-label strong{display:block;color:var(--navy);font:600 20px "Playfair Display",serif}.story-label span{display:block;margin-top:5px;font-size:9px;color:#64748b}.story-copy h2{font:700 clamp(35px,4.4vw,53px)/1.05 "Playfair Display",serif;color:var(--navy);margin:15px 0}.story-copy>p{font-size:12px;line-height:1.9;color:var(--muted)}.check-list{display:grid;gap:16px;margin:25px 0}.check{display:flex;gap:13px;align-items:flex-start}.check i{width:35px;height:35px;border-radius:11px;background:#eff6ff;color:var(--blue);display:grid;place-items:center;flex:0 0 35px}.check strong{display:block;font-size:11px;color:var(--navy)}.check small{display:block;color:var(--muted);font-size:10px;line-height:1.7;margin-top:4px}
-.tools-panel{background:#f8fbff;border:1px solid #e4edfb;border-radius:28px;padding:35px}.tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}.tools-panel h2{font:700 clamp(30px,3.8vw,44px)/1.08 "Playfair Display",serif;color:var(--navy);margin:13px 0}.tools-panel p{font-size:11px;line-height:1.8;color:var(--muted)}.tool-links{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tool-link{padding:15px;background:#fff;border:1px solid var(--line);border-radius:15px;display:flex;gap:10px;align-items:center;font-size:10px;font-weight:800;color:var(--navy);transition:.2s}.tool-link:hover{border-color:#93c5fd;color:var(--blue);transform:translateY(-2px)}.tool-link i{color:var(--blue);font-size:16px}
-.quote{padding:80px 0;text-align:center;background:linear-gradient(180deg,#fff,#f8fbff)}.quote-inner{max-width:800px;margin:auto}.quote-mark{width:52px;height:52px;margin:auto;border-radius:17px;display:grid;place-items:center;background:#eff6ff;color:var(--blue);font-size:20px}.quote h2{font:600 clamp(32px,4.5vw,52px)/1.13 "Playfair Display",serif;color:var(--navy);margin:22px 0 13px}.quote p{color:var(--muted);font-size:11px;line-height:1.8}.quote .btn{margin-top:17px}
-.footer{padding:48px 0 25px;border-top:1px solid var(--line);background:#fff}.footer-main{display:flex;align-items:flex-start;justify-content:space-between;gap:30px;padding-bottom:28px}.footer-about{max-width:320px}.footer-about p{font-size:10px;line-height:1.8;color:var(--muted)}.footer-nav{display:flex;gap:17px;flex-wrap:wrap;font-size:10px;font-weight:700;color:#64748b}.footer-nav a:hover{color:var(--blue)}.footer-bottom{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;padding-top:20px;border-top:1px solid var(--line);font-size:9px;color:#8490a2}
-.reveal{opacity:0;transform:translateY(14px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:none}:focus-visible{outline:3px solid #93c5fd;outline-offset:3px}
-@media(max-width:980px){.menu{display:none}.menu.open{display:flex;position:absolute;top:calc(100% + 1px);left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.menu.open a{padding:13px;border-radius:9px}.menu.open a:hover{background:#eff6ff}.menu-button{display:grid;place-items:center}.hero-grid,.ai-grid,.story-grid,.tools-grid{grid-template-columns:1fr}.hero{padding-top:50px}.hero-art{min-height:490px}.hero-photo{inset:10px 45px 20px 65px}.strip-grid{grid-template-columns:1fr 1fr}.strip-item:nth-child(2){border-right:0}.strip-item:nth-child(-n+2){border-bottom:1px solid var(--line)}.ai-grid{gap:32px}.story-photo{height:430px}.footer-main{flex-direction:column}.services{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){.nav{min-height:70px;gap:8px}.brand-icon{width:40px;height:40px}.brand-text{font-size:13px}.brand-text small{font-size:8px}.nav-link{display:none}.nav-actions{gap:7px}.nav-actions .btn{padding:11px 12px;font-size:10px}.hero{padding:43px 0 55px}.hero h1{font-size:clamp(43px,13vw,61px)}.hero-copy{font-size:12px}.hero-art{min-height:365px}.hero-photo{inset:8px 17px 15px 30px;border-radius:25px}.floating-note{top:35px;padding:10px 11px}.note-icon{width:32px;height:32px}.floating-note strong{font-size:10px}.floating-note small{font-size:8px}.photo-caption{left:49px;bottom:33px}.photo-caption h3{font-size:23px}.floating-heart{width:53px;height:53px;right:0;bottom:35px;border-radius:17px;font-size:20px}.proof{align-items:flex-start}.strip-item{padding:16px 11px;gap:9px}.strip-icon{width:34px;height:34px;flex-basis:34px}.strip-item strong{font-size:10px}.strip-item small{font-size:8px}section{padding:65px 0}.section-head{display:block}.section-head p{margin-top:12px}.services{grid-template-columns:1fr}.service{padding:21px}.ai-benefits{grid-template-columns:1fr}.chat-card{padding:15px}.story-photo{height:360px}.tools-panel{padding:22px}.tool-links{grid-template-columns:1fr}.quote{padding:60px 0}.footer-nav{gap:13px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+:root{color-scheme:light;--wine:#7a0c2a;--red:#c81e4a;--pink:#ffd0da;--pale:#ffdfe6;--line:#f0b6c3;--ink:#3a0716;--serif:Newsreader,Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--wine)}
+a:hover{color:var(--red)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--serif);font-weight:400;color:var(--wine);text-wrap:balance}
+h1{font-size:clamp(42px,5.4vw,72px);line-height:1.02;letter-spacing:-.02em}
+h2{font-size:clamp(32px,3.6vw,48px);line-height:1.08}
+svg{display:block}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:24px}
+.band{padding-block:clamp(56px,6.5vw,88px)}
+.split{display:flex;flex-wrap:wrap;gap:40px 72px}
+.stack{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.pink{background:var(--pink)}
+.skip{position:absolute;left:-9999px;top:8px;z-index:2;padding:12px 18px;background:#fff}
+.skip:focus{left:8px}
+.btn{display:inline-block;padding:15px 26px;border-radius:4px;background:var(--wine);color:#fff;font-weight:600;text-decoration:none}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.red{background:var(--red)}
+.btn.red:hover{background:var(--wine)}
+.btn.light{background:var(--pink);color:var(--wine)}
+.btn.light:hover{background:#fff}
+
+.top{padding-block:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px}
+.logo{font:500 26px/1.4 var(--serif);text-decoration:none}
+.top nav{display:flex;flex-wrap:wrap;gap:0 26px}
+.top nav a{padding:10px 0;text-decoration:none}
+.top nav a:last-child{font-weight:600}
+
+.hero{padding-top:40px;display:flex;flex-wrap:wrap;align-items:center;gap:40px 56px}
+.hero .stack{flex:1 1 400px;padding-bottom:64px;gap:24px}
+.hero .stack p{font-size:19px;max-width:34em}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.hero .actions a:last-child{padding:12px 0;font-weight:600;text-underline-offset:5px}
+.letter{flex:1 1 460px;align-self:flex-end}
+.letter svg{width:100%;height:auto}
+
+.pick{flex:1 1 340px}
+.occasions{width:100%;border-top:1px solid var(--line)}
+.occasions button{display:block;width:100%;padding:15px 14px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--wine);font:400 18px/1.55 Figtree,system-ui,sans-serif;text-align:left;cursor:pointer}
+.occasions button:hover{background:#fff0f3}
+.occasions button[aria-pressed=true]{background:var(--pink);font-weight:600}
+.paper{flex:1.5 1 420px;display:flex;padding:clamp(20px,4vw,48px);background:var(--pink)}
+.sheet{flex:1;min-height:340px;display:flex;flex-direction:column;gap:24px;padding:clamp(24px,4vw,48px);background:#fff}
+#message{flex:1;font:400 clamp(23px,2.4vw,31px)/1.35 var(--serif);white-space:pre-line}
+.sheet div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.sheet span{font-size:15px;color:#8a4a5b}
+
+.tools{background:var(--wine);color:#fff}
+.tools a:focus-visible{outline-color:#fff}
+.tools h2{color:#fff;max-width:16em}
+.grid{margin-top:44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:40px 36px}
+.tool{display:flex;flex-direction:column;gap:12px;color:#fff;text-decoration:none}
+.tool:hover{color:#fff}
+.tool h3{font-size:21px;font-weight:600;line-height:1.3}
+.tool:hover h3{text-decoration:underline;text-underline-offset:5px}
+.tool p{color:var(--pale)}
+
+.ai{align-items:center}
+.ai .stack{flex:1 1 400px}
+.chat{flex:1 1 420px;display:flex;flex-direction:column;gap:14px;font-size:18px}
+.chat p{max-width:85%;padding:18px 22px;align-self:flex-start;background:var(--pink);border-radius:4px 22px 22px 22px}
+.chat p.me{align-self:flex-end;background:var(--red);color:#fff;border-radius:22px 4px 22px 22px}
+
+.values h2{flex:1 1 400px}
+.values div{flex:1 1 420px;display:flex;flex-direction:column;gap:20px}
+strong{font-weight:600}
+
+footer{background:var(--ink);color:var(--pale)}
+footer .wrap{padding-block:56px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px 64px}
+footer a:not(.btn){color:var(--pale);padding:10px 0}
+footer a:focus-visible{outline-color:#fff}
+.name{font:400 28px/1.4 var(--serif);color:#fff}
+.copy{margin-top:6px;font-size:15px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="header"><div class="wrap nav">
-<a class="brand" href="/" aria-label="L’univers d’amour, accueil"><span class="brand-icon"><i class="fa-solid fa-heart"></i></span><span class="brand-text">L’univers d’amour<small>Émotions · Complicité · Nous</small></span></a>
-<nav class="menu" id="siteMenu" aria-label="Navigation principale"><a href="#univers">Découvrir</a><a href="#amour-ai">Amour AI</a><a href="#experience">Notre approche</a><a href="#outils">Outils amoureux</a></nav>
-<div class="nav-actions"><a class="nav-link" href="experience.html">Mon espace</a><a class="btn btn-primary" href="amour-ai.html">Parler à Amour AI <i class="fa-solid fa-arrow-right"></i></a><button class="menu-button" id="mobileMenu" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="siteMenu"><i class="fa-solid fa-bars"></i></button></div>
-</div></header>
-<main>
-<section class="hero" id="accueil"><div class="wrap hero-grid">
-<div class="reveal"><div class="eyebrow">Le rendez-vous des belles histoires</div><h1>L’amour mérite<br>un espace <em>à part.</em></h1><p class="hero-copy">Des mots pour dire ce que l’on ressent. Des idées pour se rapprocher. Des outils pour mieux se comprendre. Bienvenue dans un univers où chaque attention compte.</p><div class="hero-actions"><a class="btn btn-primary" href="amour-ai.html">Découvrir Amour AI <i class="fa-solid fa-arrow-up-right-from-square"></i></a><a class="btn btn-outline" href="experience.html"><i class="fa-regular fa-heart"></i> Explorer mon espace</a></div><div class="proof"><div class="avatars"><span><i class="fa-solid fa-heart"></i></span><span><i class="fa-solid fa-comments"></i></span><span><i class="fa-solid fa-star"></i></span></div><div><strong>De petites attentions, de grands souvenirs.</strong><span>Un espace inspiré par la tendresse et la communication.</span></div></div></div>
-<div class="hero-art reveal"><div class="hero-photo"><img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1100&q=88" alt="Un couple partage un moment tendre" fetchpriority="high"><div class="photo-caption"><span>Le plus beau voyage</span><h3>Se choisir,<br>encore et encore.</h3></div></div><div class="floating-note"><span class="note-icon"><i class="fa-regular fa-comment-dots"></i></span><span><strong>Les mots rapprochent</strong><small>Écouter · Comprendre · Grandir</small></span></div><div class="floating-heart"><i class="fa-solid fa-heart"></i></div></div>
-</div></section>
-<div class="strip"><div class="wrap strip-grid"><div class="strip-item"><span class="strip-icon"><i class="fa-regular fa-envelope"></i></span><div><strong>Messages qui touchent</strong><small>Trouvez les mots justes.</small></div></div><div class="strip-item"><span class="strip-icon"><i class="fa-solid fa-comments"></i></span><div><strong>Conseils relationnels</strong><small>Communiquez avec sincérité.</small></div></div><div class="strip-item"><span class="strip-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span><div><strong>Amour AI</strong><small>Une aide pour vos idées.</small></div></div><div class="strip-item"><span class="strip-icon"><i class="fa-solid fa-people-arrows-left-right"></i></span><div><strong>Complicité à deux</strong><small>Des activités à partager.</small></div></div></div></div>
-<section id="univers"><div class="wrap"><div class="section-head reveal"><div><div class="eyebrow">Votre univers, vos émotions</div><h2>Tout ce qui nourrit<br>une belle relation.</h2></div><p>Que vous souhaitiez exprimer votre amour, traverser une conversation délicate ou simplement créer un souvenir, trouvez ici un point de départ.</p></div>
-<div class="services">
-<article class="service reveal"><span class="service-icon"><i class="fa-regular fa-envelope"></i></span><h3>Messages romantiques</h3><p>Composez un mot tendre, un texte d’anniversaire ou une déclaration qui vous ressemble.</p><a href="amour-ai.html">Trouver les bons mots <i class="fa-solid fa-arrow-right"></i></a></article>
-<article class="service reveal"><span class="service-icon"><i class="fa-solid fa-comments"></i></span><h3>Conseils amoureux</h3><p>Explorez des pistes pour mieux communiquer, écouter et aborder les sujets sensibles.</p><a href="amour-ai.html">Parler de ma situation <i class="fa-solid fa-arrow-right"></i></a></article>
-<article class="service reveal"><span class="service-icon"><i class="fa-solid fa-heart-circle-check"></i></span><h3>Compatibilité ludique</h3><p>Découvrez un petit jeu de compatibilité pour ouvrir la conversation et apprendre à vous connaître.</p><a href="#outils">Essayer les outils <i class="fa-solid fa-arrow-right"></i></a></article>
-<article class="service reveal"><span class="service-icon"><i class="fa-solid fa-gamepad"></i></span><h3>Jeux & défis à deux</h3><p>Des questions, des attentions et des idées simples pour sortir de la routine.</p><a href="experience.html#jeux">Découvrir mon espace <i class="fa-solid fa-arrow-right"></i></a></article>
-<article class="service reveal"><span class="service-icon"><i class="fa-regular fa-bookmark"></i></span><h3>Journal de souvenirs</h3><p>Gardez une trace des petits moments qui rendent votre histoire unique.</p><a href="experience.html#journal">Ouvrir mon espace <i class="fa-solid fa-arrow-right"></i></a></article>
-<article class="service reveal"><span class="service-icon"><i class="fa-solid fa-shield-heart"></i></span><h3>Un espace à votre rythme</h3><p>Retrouvez les outils relationnels disponibles et avancez selon vos envies, sans pression.</p><a href="experience.html">Explorer mon espace <i class="fa-solid fa-arrow-right"></i></a></article>
-</div></div></section>
-<section class="ai-section" id="amour-ai"><div class="wrap ai-grid"><div class="reveal"><div class="eyebrow">Votre assistant émotionnel</div><h2>Quand les mots manquent, commencez par une conversation.</h2><p>Amour AI vous aide à réfléchir à une situation, préparer un message ou trouver une manière plus douce d’exprimer ce que vous ressentez. Vous gardez toujours le dernier mot.</p><div class="ai-benefits"><div class="ai-benefit"><i class="fa-solid fa-check-circle"></i><span>Conseils et pistes de réflexion</span></div><div class="ai-benefit"><i class="fa-solid fa-check-circle"></i><span>Messages adaptés à votre intention</span></div><div class="ai-benefit"><i class="fa-solid fa-check-circle"></i><span>Aide pour les conversations difficiles</span></div><div class="ai-benefit"><i class="fa-solid fa-check-circle"></i><span>Idées romantiques et créatives</span></div></div><a class="btn btn-primary" href="amour-ai.html">Démarrer une conversation <i class="fa-solid fa-arrow-right"></i></a></div>
-<div class="chat-card reveal"><div class="chat-top"><div class="chat-brand"><span class="chat-logo"><i class="fa-solid fa-heart"></i></span><span>Amour AI<small style="display:block;font-weight:500;color:#7b8494;font-size:9px;margin-top:3px">Un espace pour poser vos mots</small></span></div><span class="status">Assistant</span></div><div class="chat-message">Bonjour 💙 Que souhaitez-vous exprimer ou mieux comprendre aujourd’hui ?</div><div class="chat-message user">J’aimerais lui écrire un message sincère sans en faire trop.</div><div class="chat-message">Bien sûr. Nous pouvons écrire quelque chose de simple, personnel et chaleureux, avec votre propre façon de parler.</div><div class="chat-bottom"><span>Continuer dans Amour AI</span><a href="amour-ai.html">Ouvrir le chat <i class="fa-solid fa-arrow-right"></i></a></div></div></div></section>
-<section id="experience"><div class="wrap story-grid"><div class="story-photo reveal"><img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1000&q=85" alt="Deux personnes proches profitent d’un moment ensemble" loading="lazy"><div class="story-label"><strong>Une histoire se construit au quotidien.</strong><span>Dans les gestes simples, les mots sincères et le temps partagé.</span></div></div><div class="story-copy reveal"><div class="eyebrow">Notre philosophie</div><h2>Pas besoin d’être parfaits. L’essentiel, c’est de se comprendre.</h2><p>L’amour n’est pas une formule magique. Il se cultive avec du respect, une écoute attentive et la volonté de faire un pas l’un vers l’autre. L’univers d’amour rassemble des ressources pour vous accompagner dans cette démarche.</p><div class="check-list"><div class="check"><i class="fa-solid fa-check"></i><div><strong>Une approche bienveillante</strong><small>Des pistes concrètes, sans jugement et sans promesse irréaliste.</small></div></div><div class="check"><i class="fa-solid fa-check"></i><div><strong>Des idées faciles à partager</strong><small>Des activités et des messages qui ouvrent le dialogue.</small></div></div><div class="check"><i class="fa-solid fa-check"></i><div><strong>Vous gardez votre liberté</strong><small>Utilisez les outils qui vous parlent et avancez à votre rythme.</small></div></div></div><a class="btn btn-outline" href="experience.html">Découvrir mon espace <i class="fa-solid fa-arrow-right"></i></a></div></div></section>
-<section id="outils"><div class="wrap"><div class="tools-panel reveal"><div class="tools-grid"><div><div class="eyebrow">À vous de jouer</div><h2>Un petit pas peut changer une journée.</h2><p>Ouvrez votre espace pour retrouver les outils interactifs : compatibilité, questions pour le couple, défis, messages et journal de souvenirs.</p><a class="btn btn-primary" href="experience.html">Accéder à mon espace <i class="fa-solid fa-arrow-right"></i></a></div><div class="tool-links"><a class="tool-link" href="experience.html#profil"><i class="fa-regular fa-user"></i> Mon profil</a><a class="tool-link" href="experience.html#couple"><i class="fa-solid fa-link"></i> Espace couple</a><a class="tool-link" href="experience.html#compatibilite"><i class="fa-solid fa-heart-circle-check"></i> Compatibilité</a><a class="tool-link" href="experience.html#messages"><i class="fa-regular fa-paper-plane"></i> Messages</a><a class="tool-link" href="experience.html#jeux"><i class="fa-solid fa-gamepad"></i> Jeux & questions</a><a class="tool-link" href="experience.html#journal"><i class="fa-regular fa-bookmark"></i> Journal de souvenirs</a></div></div></div></div></section>
-<section class="quote"><div class="wrap quote-inner reveal"><span class="quote-mark"><i class="fa-solid fa-heart"></i></span><h2>« Aimer, c’est apprendre chaque jour à mieux se comprendre. »</h2><p>Une belle relation se construit avec de petites attentions répétées, des paroles sincères et du respect mutuel.</p><a class="btn btn-primary" href="amour-ai.html">Faire le premier pas <i class="fa-solid fa-arrow-right"></i></a></div></section>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="pink">
+<header class="wrap top">
+<a class="logo" href="/">L’univers d’amour</a>
+<nav aria-label="Navigation principale">
+<a href="#mots">Messages</a>
+<a href="#outils">Outils</a>
+<a href="#amour-ai">Amour AI</a>
+<a href="#approche">Notre approche</a>
+<a href="experience.html">Mon espace</a>
+</nav>
+</header>
+</div>
+
+<main id="contenu">
+<div class="pink">
+<section class="wrap hero">
+<div class="stack">
+<h1>Dites-lui ce que vous ressentez</h1>
+<p>Des mots pour dire ce que l’on ressent. Des idées pour se rapprocher. Des outils pour mieux se comprendre.</p>
+<div class="actions"><a class="btn" href="#mots">Écrire un message</a><a href="amour-ai.html">Parler à Amour AI</a></div>
+</div>
+<div class="letter">
+<svg viewBox="0 0 600 520" role="img" aria-label="Une lettre d’amour sortant d’une enveloppe rouge">
+<path d="M40 250 300 60 560 250V520H40Z" fill="#8f1232"/>
+<path d="M40 250 300 60 560 250 300 420Z" fill="#6b0a25"/>
+<g transform="rotate(-3 300 240)">
+<rect x="98" y="22" width="404" height="400" fill="#e9a3b3"/>
+<rect x="92" y="14" width="404" height="400" fill="#ffffff"/>
+<text x="132" y="82" font-family="Newsreader, Georgia, serif" font-size="34" fill="#7a0c2a">Mon amour,</text>
+<text font-family="Newsreader, Georgia, serif" font-size="23" fill="#3a0716"><tspan x="132" y="132">je ne te le dis pas assez :</tspan><tspan x="132" y="166">les jours ordinaires avec toi</tspan><tspan x="132" y="200">sont mes préférés.</tspan></text>
+<path d="M430 40h42v50h-42z" fill="#ffd0da"/><path d="M451 78c-22-15-12-29 0-19 12-10 22 4 0 19Z" fill="#c81e4a"/>
+</g>
+<path d="M40 250 262 410 40 520Z" fill="#a8173c"/>
+<path d="M560 250 338 410 560 520Z" fill="#96143a"/>
+<path d="M40 520 268 372Q300 350 332 372L560 520Z" fill="#c81e4a"/>
+<path d="M40 520 268 372Q300 350 332 372L560 520" fill="none" stroke="#e6557a" stroke-width="2"/>
+<circle cx="300" cy="404" r="37" fill="#6b0a25"/><circle cx="300" cy="401" r="35" fill="#8f1232"/>
+<path d="M300 421c-34-23-18-45 0-29 18-16 34 6 0 29Z" fill="#ffd0da"/>
+</svg>
+</div>
+</section>
+</div>
+
+<section class="band" id="mots">
+<div class="wrap split">
+<div class="stack pick">
+<h2>Trouvez les mots justes</h2>
+<p>Un mot tendre, un anniversaire, une réconciliation : partez d’un exemple, puis donnez-lui votre voix.</p>
+<div class="occasions" role="group" aria-label="Choisir une occasion">
+<button type="button" aria-pressed="true">Un mot tendre</button>
+<button type="button" aria-pressed="false">Un anniversaire</button>
+<button type="button" aria-pressed="false">Une réconciliation</button>
+<button type="button" aria-pressed="false">Une déclaration</button>
+</div>
+</div>
+<div class="paper">
+<div class="sheet">
+<p id="message" aria-live="polite">Mon amour,
+je ne te le dis pas assez : les jours ordinaires avec toi sont mes préférés.</p>
+<div><a class="btn red" href="amour-ai.html">Personnaliser avec Amour&nbsp;AI</a><span>Exemple de message</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band tools" id="outils">
+<div class="wrap">
+<h2>Tout ce qui nourrit une belle relation</h2>
+<div class="grid">
+<a class="tool" href="amour-ai.html">
+<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><path d="M6 10h52v36H30L16 58V46H6Z" fill="#ffd0da"/><path d="M32 40c-20-14-10-26 0-17 10-9 20 3 0 17Z" fill="#c81e4a"/></svg>
+<h3>Conseils amoureux</h3>
+<p>Des pistes pour mieux communiquer, écouter et aborder les sujets sensibles.</p>
+</a>
+<a class="tool" href="experience.html#compatibilite">
+<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="23" cy="32" r="21" fill="#ffd0da"/><circle cx="41" cy="32" r="21" fill="#c81e4a"/><path d="M32 13a21 21 0 0 1 0 38 21 21 0 0 1 0-38Z" fill="#ffffff"/></svg>
+<h3>Compatibilité ludique</h3>
+<p>Un petit jeu pour ouvrir la conversation et apprendre à vous connaître.</p>
+</a>
+<a class="tool" href="experience.html#jeux">
+<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><rect x="8" y="8" width="34" height="46" rx="4" fill="#c81e4a" transform="rotate(-10 25 31)"/><rect x="22" y="10" width="34" height="46" rx="4" fill="#ffd0da" transform="rotate(6 39 33)"/><path d="M39 43c-15-10-8-20 0-13 8-7 15 3 0 13Z" fill="#7a0c2a"/></svg>
+<h3>Jeux et défis à deux</h3>
+<p>Des questions, des attentions et des idées simples pour sortir de la routine.</p>
+</a>
+<a class="tool" href="experience.html#journal">
+<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><path d="M12 6h42v52H12Z" fill="#ffd0da"/><path d="M12 6h9v52h-9Z" fill="#c81e4a"/><path d="M29 20h17M29 29h17M29 38h10" stroke="#7a0c2a" stroke-width="3"/></svg>
+<h3>Journal de souvenirs</h3>
+<p>Gardez une trace des petits moments qui rendent votre histoire unique.</p>
+</a>
+</div>
+</div>
+</section>
+
+<section class="band" id="amour-ai">
+<div class="wrap split ai">
+<div class="stack">
+<h2>Quand les mots manquent, commencez par une conversation</h2>
+<p>Amour AI vous aide à réfléchir à une situation, préparer un message ou exprimer plus doucement ce que vous ressentez. Vous gardez toujours le dernier mot.</p>
+<a class="btn" href="amour-ai.html">Démarrer une conversation</a>
+</div>
+<div class="chat" role="group" aria-label="Exemple de conversation avec Amour AI">
+<p>Bonjour. Que souhaitez-vous exprimer ou mieux comprendre aujourd’hui ?</p>
+<p class="me">J’aimerais lui écrire un message sincère sans en faire trop.</p>
+<p>Bien sûr. Écrivons quelque chose de simple et chaleureux, avec votre propre façon de parler.</p>
+</div>
+</div>
+</section>
+
+<section class="band pink" id="approche">
+<div class="wrap split values">
+<h2>Pas besoin d’être parfaits. L’essentiel, c’est de se comprendre.</h2>
+<div>
+<p><strong>Une approche bienveillante.</strong> Des pistes concrètes, sans jugement et sans promesse irréaliste.</p>
+<p><strong>Des idées faciles à partager.</strong> Des activités et des messages qui ouvrent le dialogue.</p>
+<p><strong>Vous gardez votre liberté.</strong> Utilisez les outils qui vous parlent et avancez à votre rythme.</p>
+</div>
+</div>
+</section>
 </main>
-<footer class="footer"><div class="wrap"><div class="footer-main"><div class="footer-about"><a class="brand" href="/"><span class="brand-icon"><i class="fa-solid fa-heart"></i></span><span class="brand-text">L’univers d’amour<small>Émotions · Complicité · Nous</small></span></a><p>Un espace dédié aux mots qui rapprochent, aux conversations sincères et aux petits moments qui comptent.</p></div><nav class="footer-nav" aria-label="Navigation de pied de page"><a href="#accueil">Accueil</a><a href="#univers">Découvrir</a><a href="amour-ai.html">Amour AI</a><a href="experience.html">Mon espace</a><a href="experience.html#securite">Confidentialité</a></nav></div><div class="footer-bottom"><span>© 2026 L’univers d’amour. Tous droits réservés.</span><span>Conçu pour la tendresse, le respect et la complicité.</span></div></div></footer>
+
+<footer>
+<div class="wrap">
+<div><p class="name">L’univers d’amour</p><p class="copy">© 2026 L’univers d’amour. Tous droits réservés.</p></div>
+<div class="actions"><a href="experience.html#securite">Confidentialité</a><a class="btn light" href="experience.html">Ouvrir mon espace</a></div>
+</div>
+</footer>
 <script>
-(()=>{const menu=document.getElementById('siteMenu'),button=document.getElementById('mobileMenu');if(menu&&button){const close=()=>{menu.classList.remove('open');button.setAttribute('aria-expanded','false');button.setAttribute('aria-label','Ouvrir le menu');button.innerHTML='<i class="fa-solid fa-bars" aria-hidden="true"></i>'};button.addEventListener('click',()=>{const open=!menu.classList.contains('open');menu.classList.toggle('open',open);button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',open?'Fermer le menu':'Ouvrir le menu');button.innerHTML='<i class="fa-solid '+(open?'fa-xmark':'fa-bars')+'" aria-hidden="true"></i>'});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape')close()})}const items=document.querySelectorAll('.reveal');if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});items.forEach(el=>io.observe(el))}else items.forEach(el=>el.classList.add('visible'))})();
+{
+  const messages = [
+    'Mon amour,\nje ne te le dis pas assez : les jours ordinaires avec toi sont mes préférés.',
+    'Joyeux anniversaire à toi,\nqui rends chaque année plus belle que la précédente. J’ai hâte de vivre la prochaine à tes côtés.',
+    'Pardon pour mes mots d’hier.\nJe voulais avoir raison, alors que je voulais surtout te comprendre. On en reparle ce soir ?',
+    'Je ne sais pas faire de grandes phrases.\nMais quand quelque chose de beau m’arrive, c’est à toi que je veux le raconter.'
+  ];
+  const buttons = [...document.querySelectorAll('.occasions button')];
+  const message = document.getElementById('message');
+  buttons.forEach((button, i) => button.addEventListener('click', () => {
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+    message.textContent = messages[i];
+  }));
+}
 </script>
-<script src="/js/frontend/theme.js"></script>
-</body></html>
+</body>
+</html>
