@@ -33,3 +33,26 @@ function withTimeout(promise, ms) {
 }
 
 export { withTimeout };
+
+// Temps restant avant l'échéance globale de la requête (deadline en ms
+// depuis l'epoch), plafonné par le délai propre du fournisseur.
+export function remainingMs(deadline, ownTimeoutMs) {
+  const own = Number(ownTimeoutMs) > 0 ? Number(ownTimeoutMs) : 30000;
+  if (!Number(deadline)) return own;
+  return Math.max(0, Math.min(own, Number(deadline) - Date.now()));
+}
+
+// fetch avec délai : la connexion est vraiment coupée à l'échéance, ce qui
+// libère la fonction serveur au lieu de laisser la requête pendante.
+export async function timedFetch(url, options, ms) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), Math.max(1, ms));
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } catch (error) {
+    if (error?.name === "AbortError") throw new Error("TIMEOUT");
+    throw error;
+  } finally {
+    clearTimeout(timer);
+  }
+}

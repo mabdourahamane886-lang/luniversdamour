@@ -1,4 +1,4 @@
-import { AI_TIMEOUT_DEFAULT, MAX_OUTPUT_TOKENS_DEFAULT } from "../shared/constants.js";
+import { AI_TIMEOUT_DEFAULT, AI_TOTAL_BUDGET_DEFAULT, MAX_OUTPUT_TOKENS_DEFAULT } from "../shared/constants.js";
 import { GeminiProvider } from "./providers/gemini.js";
 import { OpenAICompatibleProvider } from "./providers/openai.js";
 import { AmourCoreProvider } from "./providers/amour-core.js";
@@ -83,10 +83,20 @@ export async function generateWithFallback({ systemPrompt, messages, knowledge }
     throw error;
   }
 
+  // Budget global : la fonction serveur s'arrête à 30 s. On garde de la marge
+  // pour que le moteur local réponde toujours si les fournisseurs externes
+  // sont lents.
+  const budgetMs = envInt("AI_TOTAL_BUDGET_MS", AI_TOTAL_BUDGET_DEFAULT);
+  const deadline = Date.now() + budgetMs;
+
   const errors = [];
   for (const provider of providers) {
+    if (provider !== local && deadline - Date.now() < 2000) {
+      errors.push(`${provider.name}:skipped`);
+      continue;
+    }
     try {
-      return await provider.generateText({ systemPrompt, messages, knowledge });
+      return await provider.generateText({ systemPrompt, messages, knowledge, deadline });
     } catch (error) {
       errors.push(provider.name);
       console.error("provider_fallback", provider.name, error.message);
