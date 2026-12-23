@@ -68,7 +68,7 @@ a:hover{color:var(--red)}
 .composer{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);width:min(760px,calc(100% - 34px));min-height:62px;display:flex;align-items:center;gap:8px;padding:8px 10px;background:#fff;border:1px solid var(--line);border-radius:31px;box-shadow:0 10px 32px rgba(122,12,42,.10);z-index:40}
 .composer:focus-within{border-color:var(--red)}
 .composer-wrap{flex:1;min-width:0}
-.composer textarea{display:block;width:100%;min-height:42px;max-height:120px;padding:10px 0;border:0;outline:0;resize:none;background:transparent;color:var(--ink);font-size:17px;line-height:1.4}
+.composer textarea{display:block;width:100%;min-height:44px;max-height:120px;padding:10px 0;border:0;outline:0;resize:none;background:transparent;color:var(--ink);font-size:17px;line-height:1.4}
 .composer textarea::placeholder{color:var(--muted)}
 .voice-slot{display:flex;align-items:center}
 .plus,.mic,.send{width:42px;height:42px;flex:0 0 42px;border:0;border-radius:50%;display:grid;place-items:center}
@@ -87,7 +87,7 @@ a:hover{color:var(--red)}
 .mobile-note{position:fixed;left:0;right:0;bottom:6px;text-align:center;color:var(--muted);font-size:12px;z-index:39}
 
 /* Création d’image */
-.image-panel{display:none;position:fixed;left:50%;bottom:104px;transform:translateX(-50%);width:min(760px,calc(100% - 34px));padding:16px;border:1px solid var(--line);border-radius:4px;background:#fff;box-shadow:0 18px 50px rgba(122,12,42,.12);z-index:50}
+.image-panel{display:none;position:fixed;left:50%;bottom:112px;transform:translateX(-50%);width:min(760px,calc(100% - 34px));padding:16px;border:1px solid var(--line);border-radius:4px;background:#fff;box-shadow:0 18px 50px rgba(122,12,42,.12);z-index:50}
 .image-panel.open{display:block}
 .image-panel textarea{width:100%;min-height:80px;padding:12px;border:1px solid var(--line);border-radius:4px;outline:0;background:var(--blush);color:var(--ink);resize:vertical}
 .image-panel textarea:focus{border-color:var(--red)}
@@ -184,7 +184,7 @@ a:hover{color:var(--red)}
   <form class="composer" id="form">
     <div class="voice-slot"></div>
     <button class="mic" type="button" id="mic" aria-label="Microphone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg></button>
-    <div class="composer-wrap"><textarea id="input" maxlength="3000" placeholder="Demander à Amour AI" aria-label="Message à Amour AI"></textarea></div>
+    <div class="composer-wrap"><textarea id="input" rows="1" maxlength="3000" placeholder="Demander à Amour AI" aria-label="Message à Amour AI"></textarea></div>
     <button class="plus" type="button" id="imageToggleQuick" aria-label="Créer une image">+</button>
     <button class="send" id="send" type="submit" aria-label="Envoyer"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
   </form>
