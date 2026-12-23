@@ -188,7 +188,7 @@ const TOPICS = [
       "📩 Envoie un seul message clair, sans reproche : « Je n'ai plus de nouvelles et je me pose des questions. Tout va bien de ton côté ? »",
       "🛑 Évite les relances en série : elles mettent de la pression et te font souffrir davantage.",
       "💡 Si le silence dure malgré ton message, c'est aussi une réponse. Tu mérites quelqu'un qui a envie de te répondre."
-    ])}\n\nDepuis combien de temps n'as-tu plus de nouvelles, et que s'était-il passé juste avant ? 🤔`
+    ])}\n\nQue s'était-il passé juste avant ce silence ? Avec ce détail, je peux t'aider à écrire le bon message 🤔`
   },
   {
     id: "rupture",
