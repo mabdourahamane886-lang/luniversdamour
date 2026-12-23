@@ -12,7 +12,7 @@
 <meta property="og:title" content="L’univers d’amour — Dites-lui ce que vous ressentez">
 <meta property="og:description" content="Des mots pour dire ce que l’on ressent. Des idées pour se rapprocher. Des outils pour mieux se comprendre.">
 <meta property="og:url" content="https://luniversdamour.vercel.app/">
-<meta property="og:image" content="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1200&q=85">
+<meta property="og:image" content="https://images.unsplash.com/photo-1644041852210-4873f99366be?auto=format&fit=crop&w=1200&h=630&q=80">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
@@ -49,13 +49,18 @@ svg{display:block}
 .top nav a{padding:10px 0;text-decoration:none}
 .top nav a:last-child{font-weight:600}
 
-.hero{padding-top:40px;display:flex;flex-wrap:wrap;align-items:center;gap:40px 56px}
-.hero .stack{flex:1 1 400px;padding-bottom:64px;gap:24px}
-.hero .stack p{font-size:19px;max-width:34em}
+.hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:min(88vh,760px);background:var(--ink);color:#fff;overflow:hidden}
+.hero-img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:68% 30%}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(58,7,22,.86) 0%,rgba(58,7,22,.62) 38%,rgba(58,7,22,.12) 68%,rgba(58,7,22,0) 100%)}
+.hero-inner{width:100%;padding-block:72px}
+.hero .stack{max-width:34rem;gap:24px}
+.hero h1{color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.hero .stack p{font-size:19px;color:#ffe9ee}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
-.hero .actions a:last-child{padding:12px 0;font-weight:600;text-underline-offset:5px}
-.letter{flex:1 1 460px;align-self:flex-end}
-.letter svg{width:100%;height:auto}
+.hero .actions a:last-child{padding:12px 0;font-weight:600;color:#fff;text-underline-offset:5px}
+.hero .actions a:last-child:hover{color:var(--pink)}
+.hero a:focus-visible{outline-color:#fff}
+@media(max-width:760px){.hero{align-items:flex-end;min-height:min(92vh,720px)}.hero-img{object-position:72% 20%}.hero::before{background:linear-gradient(180deg,rgba(58,7,22,0) 0%,rgba(58,7,22,.25) 35%,rgba(58,7,22,.88) 75%)}.hero-inner{padding-block:48px 40px}}
 
 .pick{flex:1 1 340px}
 .occasions{width:100%;border-top:1px solid var(--line)}
@@ -122,34 +127,16 @@ footer a:focus-visible{outline-color:#fff}
 </div>
 
 <main id="contenu">
-<div class="pink">
-<section class="wrap hero">
+<section class="hero" aria-labelledby="hero-titre">
+<img class="hero-img" src="https://images.unsplash.com/photo-1644041852210-4873f99366be?auto=format&fm=webp&fit=crop&q=72&w=1600" srcset="https://images.unsplash.com/photo-1644041852210-4873f99366be?auto=format&fm=webp&fit=crop&q=72&w=640 640w, https://images.unsplash.com/photo-1644041852210-4873f99366be?auto=format&fm=webp&fit=crop&q=72&w=960 960w, https://images.unsplash.com/photo-1644041852210-4873f99366be?auto=format&fm=webp&fit=crop&q=72&w=1280 1280w, https://images.unsplash.com/photo-1644041852210-4873f99366be?auto=format&fm=webp&fit=crop&q=72&w=1600 1600w, https://images.unsplash.com/photo-1644041852210-4873f99366be?auto=format&fm=webp&fit=crop&q=72&w=2000 2000w" sizes="100vw" width="1600" height="1200" alt="Un couple souriant s’enlace dans une rue ensoleillée" loading="eager" fetchpriority="high" decoding="async">
+<div class="wrap hero-inner">
 <div class="stack">
-<h1>Dites-lui ce que vous ressentez</h1>
+<h1 id="hero-titre">Dites-lui ce que vous ressentez</h1>
 <p>Des mots pour dire ce que l’on ressent. Des idées pour se rapprocher. Des outils pour mieux se comprendre.</p>
-<div class="actions"><a class="btn" href="#mots">Écrire un message</a><a href="amour-ai.html">Parler à Amour AI</a></div>
+<div class="actions"><a class="btn light" href="#mots">Écrire un message</a><a href="amour-ai.html">Parler à Amour AI</a></div>
 </div>
-<div class="letter">
-<svg viewBox="0 0 600 520" role="img" aria-label="Une lettre d’amour sortant d’une enveloppe rouge">
-<path d="M40 250 300 60 560 250V520H40Z" fill="#8f1232"/>
-<path d="M40 250 300 60 560 250 300 420Z" fill="#6b0a25"/>
-<g transform="rotate(-3 300 240)">
-<rect x="98" y="22" width="404" height="400" fill="#e9a3b3"/>
-<rect x="92" y="14" width="404" height="400" fill="#ffffff"/>
-<text x="132" y="82" font-family="Newsreader, Georgia, serif" font-size="34" fill="#7a0c2a">Mon amour,</text>
-<text font-family="Newsreader, Georgia, serif" font-size="23" fill="#3a0716"><tspan x="132" y="132">je ne te le dis pas assez :</tspan><tspan x="132" y="166">les jours ordinaires avec toi</tspan><tspan x="132" y="200">sont mes préférés.</tspan></text>
-<path d="M430 40h42v50h-42z" fill="#ffd0da"/><path d="M451 78c-22-15-12-29 0-19 12-10 22 4 0 19Z" fill="#c81e4a"/>
-</g>
-<path d="M40 250 262 410 40 520Z" fill="#a8173c"/>
-<path d="M560 250 338 410 560 520Z" fill="#96143a"/>
-<path d="M40 520 268 372Q300 350 332 372L560 520Z" fill="#c81e4a"/>
-<path d="M40 520 268 372Q300 350 332 372L560 520" fill="none" stroke="#e6557a" stroke-width="2"/>
-<circle cx="300" cy="404" r="37" fill="#6b0a25"/><circle cx="300" cy="401" r="35" fill="#8f1232"/>
-<path d="M300 421c-34-23-18-45 0-29 18-16 34 6 0 29Z" fill="#ffd0da"/>
-</svg>
 </div>
 </section>
-</div>
 
 <section class="band" id="mots">
 <div class="wrap split">
