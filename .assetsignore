@@ -25,3 +25,4 @@ test/
 *.test.mjs
 *.spec.js
 *.spec.mjs
+docs/

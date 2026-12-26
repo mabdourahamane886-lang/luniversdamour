@@ -153,5 +153,21 @@
   els.menu?.addEventListener("click",()=>els.sidebar?.classList.toggle("open"));
   els.history?.addEventListener("click",e=>{const id=e.target.dataset.id,delId=e.target.dataset.del;if(id)select(id);if(delId)del(delId)});
   els.messages.addEventListener("click",e=>{const chip=e.target.closest("[data-prompt]");if(chip){send(chip.dataset.prompt);return}messageAction(e)});
+  // Message préparé sur l'accueil (sessionStorage) ou dans Mon espace (?prompt=) : il remplit le champ, sans être envoyé.
+  function takePrompt(){
+    let v="";
+    try{v=sessionStorage.getItem("luniversdamour.prompt")||"";sessionStorage.removeItem("luniversdamour.prompt")}catch(e){}
+    const url=new URL(location.href);
+    if(url.searchParams.has("prompt")){
+      v=v||url.searchParams.get("prompt");url.searchParams.delete("prompt");
+      history.replaceState(null,"",url.pathname+url.search+url.hash);
+    }
+    return v.trim().slice(0,MAX);
+  }
   injectStyle();injectVoice();render();renderHistory();resize();
+  const prepared=takePrompt();
+  if(prepared){
+    if(active().messages?.length)newChat();
+    els.input.value=prepared;els.input.dispatchEvent(new Event("input",{bubbles:true}));els.input.focus();
+  }
 })();
