@@ -22,7 +22,7 @@ h1{font-size:clamp(42px,5.2vw,74px);line-height:1.02;letter-spacing:-.02em}
 h2{font-size:clamp(32px,3.6vw,50px);line-height:1.08;letter-spacing:-.01em}
 h3{font-size:20px;font-weight:600;line-height:1.3}
 a{color:var(--wine);text-underline-offset:4px}
-a:hover{color:var(--red)}
+a:hover{color:var(--ink)}
 a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 img,svg{display:block}
 button,input{font:inherit;color:inherit}
@@ -138,6 +138,7 @@ footer{background:var(--ink);color:var(--pale)}
 .letter .btn{width:100%}
 }
 @media(max-width:480px){.logo{font-size:23px}.top .wrap{gap:8px;padding-inline:16px}.top .btn{padding-inline:13px}.top .burger{padding-inline:11px}}
+@media(max-width:360px){.logo{font-size:20px}.top .btn,.top .burger{padding-inline:9px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -341,6 +342,8 @@ je ne te le dis pas assez : les jours ordinaires avec toi sont mes préférés.<
   }
   form.addEventListener('input', write);
   form.addEventListener('submit', (e) => e.preventDefault());
+  // pageshow : après un retour arrière, le navigateur restaure les choix une fois le script passé.
+  addEventListener('pageshow', write);
   write();
 
   $('copier').addEventListener('click', async () => {
