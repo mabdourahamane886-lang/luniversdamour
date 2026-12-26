@@ -45,6 +45,14 @@ npm run dev
 
 Le site est ensuite disponible sur `http://localhost:3000`.
 
+## Tests de l'accueil
+
+```bash
+npm run test:accueil
+```
+
+Playwright et son navigateur Chromium doivent être installés. Les tests n'appellent ni Internet ni l'IA.
+
 ## API
 
 - `POST /api/chat` : conversation Amour AI

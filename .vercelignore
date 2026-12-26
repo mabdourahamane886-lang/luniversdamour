@@ -5,3 +5,4 @@ README.md
 .env
 .env.local
 docs
+tests

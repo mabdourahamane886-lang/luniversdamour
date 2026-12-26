@@ -1,6 +1,6 @@
 # Page d'accueil professionnelle
 
-État : **à valider**. Maquette : `docs/design/maquettes/accueil.html`. `index.html` n'est pas modifié avant validation.
+État : **maquette validée et intégrée** dans `index.html`. Maquette : `docs/design/maquettes/accueil.html`. Tests : `npm run test:accueil`.
 
 ## Dit par l'humain
 - Une page d'accueil professionnelle, en suivant les règles de l'équipe.
@@ -24,19 +24,19 @@ La page actuelle est soignée, mais le premier écran ne montre pas l'outil. Ell
 - **CA-02** Quand il change l'occasion, le ton ou le prénom, alors le message change aussitôt et le prénom est affiché comme du texte, jamais comme du HTML.
 - **CA-03** Quand il clique sur « Copier le message », alors le texte est copié et confirmé. Si la copie est bloquée, le texte est sélectionné et la marche à suivre est affichée.
 - **CA-04** Quand il clique sur « Envoyer sur WhatsApp », alors WhatsApp s'ouvre avec le message affiché.
-- **CA-05** Quand il clique sur « Adapter avec Amour AI », alors le message est prêt dans le champ d'Amour AI, sans être envoyé, et n'apparaît pas dans l'adresse. *(Demande une petite modification d'Amour AI à l'intégration.)*
+- **CA-05** Quand il clique sur « Adapter avec Amour AI », alors le message est prêt dans le champ d'Amour AI, sans être envoyé, et n'apparaît pas dans l'adresse.
 - **CA-06** Quand il tire une autre question, alors une question différente s'affiche.
 - **CA-07** À 320, 390, 768 et 1440 px, rien ne déborde. Sur petit écran, le menu s'ouvre et se ferme au bouton et avec Échap.
 - **CA-08** Tout est utilisable au clavier et le contraste atteint WCAG AA.
 
 ## Données personnelles
-- Prénom et message : composés dans le navigateur. « Adapter » les garde dans `sessionStorage` (clé `luniversdamour.prompt`), à effacer dès la lecture.
+- Prénom et message : composés dans le navigateur. « Adapter » les garde dans `sessionStorage` (clé `luniversdamour.prompt`), effacé dès la lecture.
 - Amour AI : les messages passent par un fournisseur d'IA. `src/services/ai-memory-service.js` peut enregistrer un prénom, un goût ou un objectif dans Supabase, lié à un cookie d'un an. Aucun bouton ne permet aujourd'hui de supprimer cette mémoire. À revoir par `protection-donnees`.
 
-## Intégration, après validation
-1. Reporter la maquette dans `index.html` : liens, URL canonique, balises Open Graph, `robots` en `index,follow`.
-2. Amour AI : lire `luniversdamour.prompt` et remplir le champ. Lire aussi `?prompt=`, que `experience.html` envoie mais que personne ne lit : ses boutons « Générer » ouvrent aujourd'hui un champ vide.
-3. Tests des critères, relecture du code, audit de sécurité.
+## Intégration
+1. Fait : reporter la maquette dans `index.html` : liens, URL canonique, balises Open Graph, `robots` en `index,follow`.
+2. Fait : dans Amour AI, lire `luniversdamour.prompt` et remplir le champ. Lire aussi `?prompt=`, que `experience.html` envoie et que personne ne lisait.
+3. Fait : tests des critères. Reste à faire avant la mise en production : relecture et audit de sécurité indépendants.
 
 ## Plus tard
 - Remplacer les chiffres fictifs de Mon espace (12 jours, 34 défis, 87 %).
