@@ -1,13 +1,16 @@
 {
   "name": "luniversdamour",
   "private": true,
-  "version": "1.0.6",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
-    "build": "node scripts/verify.mjs",
-    "dev": "vercel dev",
+    "dev": "vite",
+    "build": "node scripts/verify.mjs && vite build && vite build --ssr entry-server.jsx && node scripts/prerender.mjs",
+    "lint": "eslint .",
+    "test": "node --test tests/unit/",
+    "test:e2e": "node --test tests/e2e/",
     "start": "node server.js",
-    "deploy": "wrangler deploy"
+    "deploy": "npm run build && wrangler deploy"
   },
   "devDependencies": {
     "wrangler": "4.135.0"

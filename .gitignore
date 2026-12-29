@@ -3,3 +3,7 @@
 supabase/.temp
 supabase/.branches
 .claude/settings.json
+node_modules
+dist
+.ssr
+.wrangler
