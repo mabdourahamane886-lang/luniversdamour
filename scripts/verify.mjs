@@ -4,7 +4,7 @@ import { promisify } from "node:util";
 import path from "node:path";
 
 const execFileAsync = promisify(execFile);
-const roots = ["api", "src", "js"];
+const roots = ["api", "src"];
 const extensions = new Set([".js", ".mjs"]);
 
 async function walk(dir) {
@@ -38,6 +38,6 @@ for (const file of files.sort()) {
   }
 }
 
-await fs.access("index.html");
+await fs.access("web/index.html");
 await fs.access("vercel.json");
 console.log(`Production verification passed: ${files.length} JavaScript files checked.`);

@@ -10,6 +10,13 @@ export default [
     languageOptions: {
       parserOptions: { ecmaFeatures: { jsx: true } },
       globals: { ...globals.browser, ...globals.node }
+    },
+    rules: {
+      // « _ » en tête signale une valeur volontairement ignorée.
+      "no-unused-vars": ["error", { argsIgnorePattern: "^_", caughtErrorsIgnorePattern: "^_" }],
+      "preserve-caught-error": "off",
+      // Espaces insécables voulues dans les textes français.
+      "no-irregular-whitespace": ["error", { skipStrings: true, skipTemplates: true, skipJSXText: true }]
     }
   },
   {
@@ -19,7 +26,7 @@ export default [
       "react-hooks/rules-of-hooks": "error",
       "react-hooks/exhaustive-deps": "error",
       // ESLint ne voit pas l'usage des composants en JSX : on ignore les noms en majuscule.
-      "no-unused-vars": ["error", { varsIgnorePattern: "^[A-Z]" }]
+      "no-unused-vars": ["error", { varsIgnorePattern: "^[A-Z]", caughtErrorsIgnorePattern: "^_" }]
     }
   }
 ];

@@ -12,7 +12,7 @@ export function verifyResponse(text) {
   if (candidate.length > MAX_RESPONSE_LENGTH) issues.push("response_too_long");
   if (/\[object Object\]/i.test(candidate)) issues.push("object_render_error");
   if (/^(undefined|null)$/i.test(candidate)) issues.push("invalid_scalar");
-  if (/^[{\[]/.test(candidate) && /[}\]]$/.test(candidate)) {
+  if (/^[{[]/.test(candidate) && /[}\]]$/.test(candidate)) {
     try {
       const parsed = JSON.parse(candidate);
       if (parsed && typeof parsed === "object") issues.push("json_leaked_to_user");

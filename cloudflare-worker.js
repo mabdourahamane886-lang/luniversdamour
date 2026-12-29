@@ -38,36 +38,37 @@ const handlers = {
   "/api/admin/users.js": adminUsers
 };
 
-const blockedPrefixes = [
-  "/.git",
-  "/.github",
-  "/.vercel",
-  "/api/",
-  "/src/",
-  "/supabase/",
-  "/scripts/"
-];
+const redirects = {
+  "/experience": "/mon-espace",
+  "/experience.html": "/mon-espace",
+  "/app": "/amour-ai",
+  "/app/": "/amour-ai",
+  "/app/index.html": "/amour-ai",
+  "/amour-ai-dashboard": "/amour-ai",
+  "/amour-ai-dashboard.html": "/amour-ai"
+};
 
-const blockedFiles = new Set([
-  "/.env",
-  "/.env.example",
-  "/.gitignore",
-  "/.nvmrc",
-  "/.nojekyll",
-  "/package.json",
-  "/README.md",
-  "/server.js",
-  "/vercel.json",
-  "/wrangler.json",
-  "/wrangler.jsonc"
-]);
+// Mêmes en-têtes que vercel.json : garder les deux fichiers identiques.
+const securityHeaders = {
+  "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'",
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "X-Frame-Options": "SAMEORIGIN",
+  "Permissions-Policy": "microphone=(self), camera=(), geolocation=()"
+};
 
-function normalizePathname(pathname) {
+// Seul dist/ est publié. Les pages y sont rangées sous la forme /messages.html.
+function assetPath(pathname) {
   if (pathname === "/") return "/index.html";
-  if (pathname === "/amour-ai" || pathname === "/amour-ai/") return "/amour-ai.html";
-  if (pathname === "/experience" || pathname === "/experience/") return "/experience.html";
-  if (pathname === "/app" || pathname === "/app/") return "/app/index.html";
-  return pathname;
+  return /\.[a-z0-9]+$/i.test(pathname) ? pathname : `${pathname}.html`;
+}
+
+function cleanPath(pathname) {
+  if (redirects[pathname]) return redirects[pathname];
+  let clean = pathname.replace(/\/{2,}/g, "/");
+  if (clean.length > 1) clean = clean.replace(/\/+$/, "") || "/";
+  if (clean.endsWith(".html")) clean = clean.slice(0, -5).replace(/\/index$/, "/") || "/";
+  return clean;
 }
 
 function requestHeaders(request) {
@@ -130,11 +131,6 @@ function createNodeLikeResponse() {
   return response;
 }
 
-function isBlocked(pathname) {
-  if (blockedFiles.has(pathname)) return true;
-  return blockedPrefixes.some((prefix) => pathname === prefix.slice(0, -1) || pathname.startsWith(prefix));
-}
-
 async function handleApi(request, handler) {
   const bodyText =
     request.method === "GET" || request.method === "HEAD"
@@ -174,22 +170,29 @@ export default {
       }
     }
 
-    const pathname = normalizePathname(url.pathname);
-
-    if (isBlocked(url.pathname) || isBlocked(pathname)) {
-      return new Response("Not Found", { status: 404 });
+    const clean = cleanPath(url.pathname);
+    if (clean !== url.pathname) {
+      // Adresse construite à partir du site lui-même : jamais de redirection vers un autre domaine.
+      return new Response(null, { status: 308, headers: { Location: clean + url.search } });
     }
 
-    const assetUrl = new URL(request.url);
-    assetUrl.pathname = pathname;
+    const load = (pathname) => env.ASSETS.fetch(new Request(new URL(pathname, url.origin), {
+      method: request.method === "HEAD" ? "HEAD" : "GET",
+      headers: request.headers
+    }));
 
-    const assetRequest = new Request(assetUrl.toString(), request);
-    const assetResponse = await env.ASSETS.fetch(assetRequest);
-
-    if (assetResponse.status === 404 && pathname === "/index.html") {
-      return new Response("L’univers d’amour est momentanément indisponible.", { status: 503 });
+    let asset = url.pathname.startsWith("/api/") ? null : await load(assetPath(url.pathname));
+    let status = asset?.status;
+    if (!asset || status === 404) {
+      asset = await load("/404.html");
+      status = 404;
     }
 
-    return assetResponse;
+    const headers = new Headers(asset.headers);
+    for (const [name, value] of Object.entries(securityHeaders)) headers.set(name, value);
+    if (url.pathname.startsWith("/assets/") && status === 200) {
+      headers.set("Cache-Control", "public, max-age=31536000, immutable");
+    }
+    return new Response(asset.body, { status, headers });
   }
 };

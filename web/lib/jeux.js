@@ -1,25 +1,25 @@
 export const PAQUETS = [
   { id: "question", titre: "Questions", aide: "Chacun répond à son tour, sans couper l’autre.", cartes: [
-    "Quel est ton souvenir préféré de nous ?",
-    "Quelle habitude veux-tu garder toute ta vie ?",
-    "Quelle petite chose te fait sentir que je t’aime ?",
-    "Quel voyage rêves-tu de faire ensemble ?",
-    "Qu’aimerais-tu qu’on améliore tous les deux ?",
-    "Quel moment récent t’a fait du bien ?",
-    "Qu’est-ce que tu veux construire dans les trois prochaines années ?",
-    "Quand as-tu eu l’impression que je t’écoutais vraiment ?",
-    "Quelle qualité de tes parents aimerais-tu transmettre ?",
-    "De quoi as-tu besoin quand tu te tais ?"
+    "Quel est ton souvenir préféré de nous ?",
+    "Quelle habitude veux-tu garder toute ta vie ?",
+    "Quelle petite chose te fait sentir que je t’aime ?",
+    "Quel voyage rêves-tu de faire ensemble ?",
+    "Qu’aimerais-tu qu’on améliore tous les deux ?",
+    "Quel moment récent t’a fait du bien ?",
+    "Qu’est-ce que tu veux construire dans les trois prochaines années ?",
+    "Quand as-tu eu l’impression que je t’écoutais vraiment ?",
+    "Quelle qualité de tes parents aimerais-tu transmettre ?",
+    "De quoi as-tu besoin quand tu te tais ?"
   ] },
   { id: "verite", titre: "Vérité", aide: "Une réponse honnête, et le droit de passer.", cartes: [
-    "Quelle a été ta première impression de moi ?",
-    "Quel cadeau as-tu fait semblant d’aimer ?",
-    "Quelle est ta plus petite jalousie ?",
-    "Quel compliment aimerais-tu entendre plus souvent ?",
-    "Qu’as-tu raconté de moi à tes amis en premier ?",
-    "Quelle manie de moi te fait sourire en secret ?",
-    "Quel sujet évites-tu avec moi ?",
-    "Quelle chanson te fait penser à nous ?"
+    "Quelle a été ta première impression de moi ?",
+    "Quel cadeau as-tu fait semblant d’aimer ?",
+    "Quelle est ta plus petite jalousie ?",
+    "Quel compliment aimerais-tu entendre plus souvent ?",
+    "Qu’as-tu raconté de moi à tes amis en premier ?",
+    "Quelle manie de moi te fait sourire en secret ?",
+    "Quel sujet évites-tu avec moi ?",
+    "Quelle chanson te fait penser à nous ?"
   ] },
   { id: "defi", titre: "Défi", aide: "À faire maintenant, tous les deux.", cartes: [
     "Imitez l’autre au téléphone pendant une minute.",
@@ -46,7 +46,7 @@ export const PAQUETS = [
 export const DEFIS = [
   { id: "gratitude", titre: "Remercier", texte: "Remerciez votre partenaire pour une chose précise, faite cette semaine." },
   { id: "question", titre: "Poser une vraie question", texte: "Parlez d’un rêve, d’un projet ou d’un souvenir pendant dix minutes." },
-  { id: "souvenir", titre: "Créer un souvenir", texte: "Une promenade, un appel, une photo : même court, ça compte." },
+  { id: "souvenir", titre: "Créer un souvenir", texte: "Une promenade, un appel, une photo : même court, ça compte." },
   { id: "compliment", titre: "Complimenter", texte: "Dites une qualité que vous admirez, avec un exemple." },
   { id: "ecoute", titre: "Écouter jusqu’au bout", texte: "Laissez l’autre finir, puis redites avec vos mots ce que vous avez compris." },
   { id: "aide", titre: "Alléger sa journée", texte: "Prenez en charge une tâche que l’autre fait d’habitude." },

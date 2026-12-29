@@ -1,4 +1,4 @@
-import { handlePreflight, fail, json, readJson, rateLimit, clientId } from "./_lib/http.js";
+import { handlePreflight, fail, json, readJson, rateLimit } from "./_lib/http.js";
 
 function getKey() {
   return process.env.OPENAI_API_KEY || process.env.OPENAI_KEY || "";

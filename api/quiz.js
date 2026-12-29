@@ -1,4 +1,4 @@
-import { handlePreflight, fail, ok, readJson } from "./_lib/http.js";
+import { handlePreflight, fail, ok, readJson, rateLimit } from "./_lib/http.js";
 import { QUIZZES, scoreQuiz } from "../src/ai/quizzes.js";
 import { runGeneration } from "../src/services/conversation-service.js";
 
@@ -18,6 +18,10 @@ export default async function handler(request, response) {
     return fail(response, 405, "METHOD_NOT_ALLOWED", "Méthode non autorisée.");
   }
 
+  if (!rateLimit(request, 60)) {
+    return fail(response, 429, "RATE_LIMIT", "Trop de requêtes. Réessayez plus tard.");
+  }
+
   const payload = await readJson(request).catch(() => null);
   if (!payload) {
     return fail(response, 400, "VALIDATION_ERROR", "Corps invalide.");
@@ -30,6 +34,10 @@ export default async function handler(request, response) {
 
   if (!payload.answers) {
     return ok(response, { quiz });
+  }
+
+  if (typeof payload.answers !== "object" || Array.isArray(payload.answers)) {
+    return fail(response, 400, "VALIDATION_ERROR", "Réponses invalides.");
   }
 
   const score = scoreQuiz(quiz, payload.answers);

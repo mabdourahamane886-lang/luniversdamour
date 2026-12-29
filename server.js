@@ -1,55 +1,55 @@
+// Serveur local : publie dist/ et l'API à travers cloudflare-worker.js, comme en ligne.
 import http from "node:http";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import worker from "./cloudflare-worker.js";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const racine = path.join(path.dirname(fileURLToPath(import.meta.url)), "dist");
 const port = Number(process.env.PORT) || 3000;
+const TAILLE_MAX = 2 * 1024 * 1024;
 
-const mimeTypes = {
-  ".html": "text/html; charset=utf-8",
-  ".js": "application/javascript; charset=utf-8",
-  ".json": "application/json; charset=utf-8",
-  ".css": "text/css; charset=utf-8",
-  ".svg": "image/svg+xml",
-  ".png": "image/png",
-  ".jpg": "image/jpeg",
-  ".jpeg": "image/jpeg",
-  ".webp": "image/webp",
-  ".ico": "image/x-icon"
+const types = {
+  ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
+  ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".webp": "image/webp", ".woff2": "font/woff2", ".woff": "font/woff",
+  ".xml": "application/xml", ".txt": "text/plain; charset=utf-8", ".webmanifest": "application/manifest+json"
 };
 
-function safePath(requestUrl) {
-  const pathname = decodeURIComponent(new URL(requestUrl, `http://localhost:${port}`).pathname);
-  const relative = pathname === "/" ? "index.html" : pathname.replace(/^\/+/, "");
-  const resolved = path.resolve(__dirname, relative);
-  return resolved.startsWith(__dirname) ? resolved : null;
-}
-
-const server = http.createServer(async (req, res) => {
-  try {
-    const filePath = safePath(req.url || "/");
-    if (!filePath) {
-      res.writeHead(400, { "Content-Type": "text/plain; charset=utf-8" });
-      res.end("Bad Request");
-      return;
+const ASSETS = {
+  async fetch(request) {
+    try {
+      const fichier = path.resolve(racine, `.${decodeURIComponent(new URL(request.url).pathname)}`);
+      if (!fichier.startsWith(racine + path.sep)) return new Response("Not Found", { status: 404 });
+      const contenu = await readFile(fichier);
+      return new Response(contenu, { headers: { "Content-Type": types[path.extname(fichier)] || "application/octet-stream" } });
+    } catch {
+      return new Response("Not Found", { status: 404 });
     }
+  }
+};
 
-    const body = await readFile(filePath);
-    const ext = path.extname(filePath).toLowerCase();
-    res.writeHead(200, {
-      "Content-Type": mimeTypes[ext] || "application/octet-stream",
-      "Cache-Control": "no-cache"
-    });
-    res.end(body);
-  } catch (error) {
-    const status = error?.code === "ENOENT" ? 404 : 500;
-    res.writeHead(status, { "Content-Type": "text/plain; charset=utf-8" });
-    res.end(status === 404 ? "Not Found" : "Internal Server Error");
+const serveur = http.createServer(async (req, res) => {
+  try {
+    const morceaux = [];
+    let taille = 0;
+    for await (const morceau of req) {
+      taille += morceau.length;
+      if (taille > TAILLE_MAX) {
+        res.writeHead(413).end();
+        return;
+      }
+      morceaux.push(morceau);
+    }
+    const headers = new Headers();
+    for (const [nom, valeur] of Object.entries(req.headers)) headers.set(nom, String(valeur));
+    const corps = ["GET", "HEAD"].includes(req.method) ? undefined : Buffer.concat(morceaux);
+    const reponse = await worker.fetch(new Request(`http://localhost:${port}${req.url}`, { method: req.method, headers, body: corps }), { ASSETS });
+    res.writeHead(reponse.status, Object.fromEntries(reponse.headers));
+    res.end(Buffer.from(await reponse.arrayBuffer()));
+  } catch (erreur) {
+    console.error(erreur);
+    res.writeHead(500).end("Erreur interne");
   }
 });
 
-server.listen(port, () => {
-  console.log(`L'univers d'amour disponible sur http://localhost:${port}`);
-});
+serveur.listen(port, () => console.log(`L’univers d’amour : http://localhost:${port}`));
